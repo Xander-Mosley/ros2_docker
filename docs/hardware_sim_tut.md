@@ -11,4 +11,15 @@
 ```
 
 ## Companion Computer 
-- Run your docker container and do the following command to connect to mavros
+- Run your docker container and do the following command to connect to mavros, keep in mind this is the ip address of your companion computer for the fcu_url
+```
+ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14550@192.168.1.101
+```
+- In another terminal use this command 
+```
+ros2 run drone_ros Drone.py
+```
+- In another terminal 
+```
+ros2 run ros_mpc omni_traj.py
+```
