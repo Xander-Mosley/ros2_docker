@@ -64,7 +64,18 @@ RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
     cd ThirdParty-HSL && \
     ./configure -C && \
     make -j$(nproc-1) && \
-    make install
+    make install && \
+    pip install pymavlink && \
+    pip install pyserial && \
+    pip install pyyaml && \
+    pip install pandas && \
+    pip install shapely && \
+    pip install matplotlib && \
+    pip install numba && \
+    pip install scipy 
+
+# all the pip stuff should be in a virtual environment with a 
+# requirements.txt file
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
