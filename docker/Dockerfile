@@ -60,6 +60,8 @@ RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
     liblapack-dev \
     libmetis-dev \
     gfortran \ 
+    gpiod libgpiod-dev libgpiod2 \
+    python3-libgpiod \ 
     && rm -rf /var/lib/apt/lists/* &&\
     cd ThirdParty-HSL && \
     ./configure -C && \
@@ -72,8 +74,7 @@ RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
     pip install shapely && \
     pip install matplotlib && \
     pip install numba && \
-    pip install scipy 
-
+    pip install scipy && 
 # all the pip stuff should be in a virtual environment with a 
 # requirements.txt file
 

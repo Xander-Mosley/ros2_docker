@@ -51,6 +51,8 @@ services:
     # Interactive shell
     stdin_open: true
     tty: true
+    #device 
+    privileged: true
     # Networking and IPC for ROS 2
     network_mode: host
     ipc: host
@@ -63,6 +65,9 @@ services:
     - DISPLAY=${DISPLAY}
     - QT_X11_NO_MITSHM=1
     - NVIDIA_DRIVER_CAPABILITIES=all
+    devices:
+    - "/dev/gpiochip0:/dev/gpiochip0"
+    - "/dev/gpiochip4:/dev/gpiochip4"  # Add additional lines as needed for other chips
     volumes:
     - ./ros_mpc:/develop_ws/src/ros_mpc:rw
     - ./drone_ros:/develop_ws/src/drone_ros:rw
