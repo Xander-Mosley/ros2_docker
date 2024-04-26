@@ -46,6 +46,26 @@ SHELL [ "/bin/bash" , "-c" ]
 RUN echo "source /opt/ros/humble/setup.bash" >> /root/.bashrc
 
 # Set up the entrypoint
+COPY ./docker/coinhsl-archive-2022.12.02.tar.gz /
+COPY ./docker/coinhsl-archive-2022.12.02.zip /
+
+#unzip and untar the coinhsl and rename the folder to coinhsl
+RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
+    tar xf coinhsl-archive-2022.12.02.tar && \
+    mv coinhsl-archive-2022.12.02 coinhsl && \
+    git clone https://github.com/coin-or-tools/ThirdParty-HSL.git && \
+    mv coinhsl /ThirdParty-HSL/ && \
+    apt-get update && apt-get install -y \
+    libblas-dev \
+    liblapack-dev \
+    libmetis-dev \
+    gfortran \ 
+    && rm -rf /var/lib/apt/lists/* &&\
+    cd ThirdParty-HSL && \
+    ./configure -C && \
+    make -j$(nproc-1) && \
+    make install
+
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
 
