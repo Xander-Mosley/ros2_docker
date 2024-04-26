@@ -57,6 +57,7 @@ services:
     #port access from the container to the host
     ports:
     - "10000:10000"
+    - "14551:14551"
     environment:
     - DISPLAY=${DISPLAY}
     - QT_X11_NO_MITSHM=1

@@ -11,6 +11,8 @@ FROM ros:humble-ros-core-jammy AS base
 RUN apt-get update && apt-get install --no-install-recommends -y \
     build-essential \
     git \
+    python3 \
+    python3-pip \
     python3-colcon-common-extensions \
     python3-colcon-mixin \
     python3-rosdep \
@@ -29,7 +31,8 @@ RUN colcon mixin add default \
 # Install vim and mavros
 RUN apt-get update && \
     apt-get install -y vim ros-humble-mavros && \
-    rm -rf /var/lib/apt/lists/* 
+    rm -rf /var/lib/apt/lists/* && \
+    pip install casadi
 
 # Download and install geographiclib datasets
 RUN wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh && \
