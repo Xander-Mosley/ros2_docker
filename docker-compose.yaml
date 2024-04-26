@@ -57,14 +57,15 @@ services:
     #port access from the container to the host
     ports:
     - "10000:10000"
+    - "14550:14550"
     - "14551:14551"
     environment:
     - DISPLAY=${DISPLAY}
     - QT_X11_NO_MITSHM=1
     - NVIDIA_DRIVER_CAPABILITIES=all
     volumes:
-    # - ./drone_ros:/develop_ws/src/drone_ros:rw
-    # - ./mpc_ros:/develop_ws/src/mpc_ros:rw
+    - ./ros_mpc:/develop_ws/src/ros_mpc:rw
+    - ./drone_ros:/develop_ws/src/drone_ros:rw
     # - ./drone_interfaces:/develop_ws/src/drone_interfaces:rw
     # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
     # - ./unity_robotics_demo_msgs:/develop_ws/src/unity_robotics_demo_msgs:rw

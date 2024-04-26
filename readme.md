@@ -1,4 +1,4 @@
-# Project Sandbox
+# ROS2 Trajectory Docker
 This repository provides a dockerfile to integrate ROS2 humble with a raspberry pi for trajectory generation utilizing MAVROS protocol
 
 ## Setup
