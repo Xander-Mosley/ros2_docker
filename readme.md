@@ -1,5 +1,5 @@
 # ROS2 Trajectory Docker
-This repository provides a dockerfile to integrate ROS2 humble with a raspberry pi for trajectory generation utilizing MAVROS protocol
+This repository provides a dockerfile to integrate ROS2 humble with a raspberry pi for trajectory generation utilizing MAVROS protocol, the solver packages utilizing IPOPT are already integrated into the build system for your convenience.
 
 ## Setup
 First off make the shell scripts inside the docker directory executable do this by doing the following command

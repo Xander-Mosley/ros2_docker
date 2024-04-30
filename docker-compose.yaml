@@ -66,6 +66,7 @@ services:
     - QT_X11_NO_MITSHM=1
     - NVIDIA_DRIVER_CAPABILITIES=all
     devices:
+    - "/dev/ttyACM0:/dev/ttyACM0" #this is the port for the Pixhawk
     - "/dev/gpiochip0:/dev/gpiochip0"
     - "/dev/gpiochip4:/dev/gpiochip4"  # Add additional lines as needed for other chips
     volumes:

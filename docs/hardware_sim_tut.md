@@ -24,7 +24,7 @@ ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14550@192.168.1.1
 ```
 ros2 run drone_ros Drone.py
 ```
-- In another terminal 
+- In another terminal to run the Model Predictive Control Trajectory
 ```
 ros2 run ros_mpc omni_traj.py
 ```
