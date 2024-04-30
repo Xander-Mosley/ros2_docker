@@ -37,9 +37,22 @@ RUN wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/
     ./install_geographiclib_datasets.sh && \
     rm install_geographiclib_datasets.sh
 
+# Set up the entrypoint
+COPY ./docker/coinhsl-archive-2022.12.02.tar.gz /
+COPY ./docker/coinhsl-archive-2022.12.02.zip /
+
+RUN RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
+    tar xf coinhsl-archive-2022.12.02.tar && \
+    mv coinhsl-archive-2022.12.02 coinhsl && \
+    git clone https://github.com/coin-or-tools/ThirdParty-HSL.git && \
+    mv coinhsl /ThirdParty-HSL/ && \
+    cd ThirdParty-HSL && \
+    ./configure -C && \
+    make -j$(nproc-1) && \
+    make install 
+
 # Clone and build ThirdParty-HSL and mavlink-router
-RUN git clone https://github.com/coin-or-tools/ThirdParty-HSL.git /ThirdParty-HSL && \
-    git clone https://github.com/mavlink-router/mavlink-router.git && \
+RUN git clone https://github.com/mavlink-router/mavlink-router.git && \
     cd mavlink-router && \
     git submodule update --init --recursive && \
     meson setup build . && \
