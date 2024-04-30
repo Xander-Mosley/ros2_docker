@@ -75,8 +75,24 @@ RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
     pip install matplotlib && \
     pip install numba && \
     pip install scipy && 
+
 # all the pip stuff should be in a virtual environment with a 
 # requirements.txt file
+RUN apt-get update && apt-get install -y \
+    meson \
+    ninja-build \
+    pkg-config \
+    gcc \
+    g++ \
+    systemd \
+    && rm -rf /var/lib/apt/lists/* && \
+    pip install meson && \
+    git clone https://github.com/mavlink-router/mavlink-router.git && \
+    cd mavlink-router && \
+    git submodule update --init --recursive && \
+    meson setup build . && \ 
+    ninja -C build && \
+    ninja -C build install 
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]

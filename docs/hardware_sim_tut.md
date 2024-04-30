@@ -11,7 +11,12 @@
 ```
 
 ## Companion Computer 
-- Run your docker container and do the following command to connect to mavros, keep in mind this is the ip address of your companion computer for the fcu_url
+- Run your docker container by entering the following command:
+```
+docker exec -it ros2_trajectory_docker-develop-1 bash 
+```
+
+and do the following command to connect to mavros, keep in mind this is the ip address of your companion computer for the fcu_url
 ```
 ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14550@192.168.1.101
 ```
