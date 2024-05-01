@@ -1,6 +1,6 @@
 # Commands to do
 - ssh into PI make sure on the same network as the TXMOD
-- update mpc_config to one of the following:
+- update ros_mpc/mpc_config to one of the following:
     - SET EVERYTHING TO FALSE
     - USE_DESIRED_OBSTACLES 
     - USE_RANDOM
