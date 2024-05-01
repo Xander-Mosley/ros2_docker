@@ -41,7 +41,7 @@ RUN wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/
 COPY ./docker/coinhsl-archive-2022.12.02.tar.gz /
 COPY ./docker/coinhsl-archive-2022.12.02.zip /
 
-RUN RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
+RUN gunzip coinhsl-archive-2022.12.02.tar.gz && \
     tar xf coinhsl-archive-2022.12.02.tar && \
     mv coinhsl-archive-2022.12.02 coinhsl && \
     git clone https://github.com/coin-or-tools/ThirdParty-HSL.git && \
@@ -84,5 +84,6 @@ RUN cd /develop_ws/ \
 
  # Set up the entrypoint
 COPY ./docker/entrypoint.sh ./useful_shell_scripts/run_mavros_router.sh /
+COPY ./useful_shell_scripts/run_live.sh /
 
 ENTRYPOINT [ "/entrypoint.sh" ]
