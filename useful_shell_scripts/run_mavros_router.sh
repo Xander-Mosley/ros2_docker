@@ -7,7 +7,8 @@ SERIAL_DEVICE=${1:-/dev/ttyACM0}
 BAUD_RATE=${2:-57600}
 
 # Assign the third argument to IP1, default to 192.168.1.101 if not provided
-IP1=${3:-192.168.1.101}
+# this is the 
+IP1=${3:-192.168.135.143}
 
 # Assign the fourth argument to PORT1, default to 14550 if not provided
 PORT1=${4:-14550}
@@ -31,4 +32,4 @@ echo "Endpoint 3: $IP2:$PORT3"
 echo "Endpoint 4: $IP2:$PORT4"
 
 # Execute mavlink-routerd with the provided settings
-mavlink-routerd -e $IP1:$PORT1 -e $IP2:$PORT2 $IP2:$PORT3 $IP2:$PORT4 $SERIAL_DEVICE:$BAUD_RATE 
+mavlink-routerd -e $IP1:$PORT1 -e $IP2:$PORT2 $SERIAL_DEVICE:$BAUD_RATE 
