@@ -16,8 +16,8 @@
     - Set to EVERYTHING TO FALSE
 - Third flight test utilizing trajectory
     - Get into pi
-    - Set DESIRED_OBSTACLES to true
-- Fourth flight test utilizing trajectory
-    - Get into pi
+    - Run the docker container and set everything up
     - Set USE_RANDOM to true
+    - Run the scripts 
+    
 
