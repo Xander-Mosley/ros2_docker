@@ -9,7 +9,6 @@ tmux split-window -v -t 0
 tmux split-window -v -t 2
 
 # Navigate and run the script in pane 1
-tmux send-keys -t 0 'cd ../../' C-m
 tmux send-keys -t 0 './run_mavros_router.sh' C-m
 
 # Run mavros_node in pane 2
