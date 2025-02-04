@@ -2,14 +2,10 @@
   path = drone_interfaces
   url = https://github.com/jn89b/drone_interfaces
 
-[submodule "ros_mpc"] 
-  path = ros_mpc 
-  url = https://github.com/jn89b/ros_mpc
-
 [submodule "drone_ros"] 
   path = drone_ros 
   url = https://github.com/jn89b/drone_ros
 
-[submodule "pew_pew"] 
-  path = pew_pew
-  url = https://github.com/jn89b/pew_pew
+[submodule "ros_mpc"] 
+  path = ros_mpc 
+  url = https://github.com/jn89b/ros_mpc
