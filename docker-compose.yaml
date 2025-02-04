@@ -13,8 +13,7 @@
 services:
   # Base image containing dependencies.
   base:
-    image: ros2_pi:base
-    # platform: linux/arm64/v8
+    image: dev:base
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -43,7 +42,7 @@ services:
   # develop image containing the example source code.
   develop:
     extends: base
-    image: ros2_pi:develop
+    image: dev:develop
     build:
       context: .
       dockerfile: docker/Dockerfile
