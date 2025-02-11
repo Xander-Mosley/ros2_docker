@@ -18,7 +18,6 @@ IP2=${5:-127.0.0.1}
 
 # Assign the sixth argument to PORT2, default to 14550 if not provided
 PORT2=${6:-14550}
-
 PORT3=${7:-14551}
 PORT4=${8:-14552}
 
