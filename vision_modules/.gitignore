@@ -1,1 +1,7 @@
 data/*
+checkpoints/*
+runs/*
+
+# pycache files
+__pycache__/*
+*.pyc
