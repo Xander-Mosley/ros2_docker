@@ -88,3 +88,25 @@ COPY ./docker/entrypoint.sh ./useful_shell_scripts/run_mavros_router.sh /
 COPY ./useful_shell_scripts/run_live.sh /
 
 ENTRYPOINT [ "/entrypoint.sh" ]
+
+
+## Navigation image
+FROM althack/ros2:humble-cuda-full AS navigation
+SHELL ["/bin/bash", "-c"]
+
+#Create an overlay workspace
+RUN mkdir -p /develop_ws/src \
+    && echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc 
+
+WORKDIR /develop_ws/src
+
+RUN cd /develop_ws/ \
+    && colcon build --symlink-install \
+    && source install/setup.bash  \
+    && apt-get update && apt-get install -y tmux 
+
+# Install Python packages for Hugging Face
+RUN pip install albumentations pytorch-lightning addict catalyst transformers torch
+
+# Set up the entrypoint
+ENTRYPOINT [ "/entrypoint.sh" ]

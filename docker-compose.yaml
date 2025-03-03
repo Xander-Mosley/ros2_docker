@@ -80,3 +80,49 @@ services:
     logging:
       options:
         max-size: 50m # maximum size of log file before rotation
+
+  # develop image containing the example source code.
+  navigation:
+    extends: base
+    image: dev:navigation
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: navigation
+    # Interactive shell
+    stdin_open: true
+    tty: true
+    #device 
+    privileged: true
+    # Networking and IPC for ROS 2
+    network_mode: host
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    #port access from the container to the host
+    ports:
+    - "10000:10000"
+    - "14550:14550"
+    - "14551:14551"
+    environment:
+    - DISPLAY=${DISPLAY}
+    - QT_X11_NO_MITSHM=1
+    - NVIDIA_DRIVER_CAPABILITIES=all
+    devices:
+    - "/dev/ttyACM0:/dev/ttyACM0" #this is the port for the Pixhawk
+    - "/dev/gpiochip0:/dev/gpiochip0"
+    - "/dev/gpiochip4:/dev/gpiochip4"  # Add additional lines as needed for other chips
+    volumes:
+    - ./vision_modules:/develop_ws/src/ros_mpc:rw
+    # - ./optimization:/develop_ws/src/optimization:rw
+    # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
+    # - ./unity_robotics_demo_msgs:/develop_ws/src/unity_robotics_demo_msgs:rw
+    command: sleep infinity
+    logging:
+      options:
+        max-size: 50m # maximum size of log file before rotation
