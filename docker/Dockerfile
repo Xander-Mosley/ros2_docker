@@ -109,4 +109,5 @@ RUN cd /develop_ws/ \
 RUN pip install albumentations pytorch-lightning addict catalyst transformers torch
 
 # Set up the entrypoint
+COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]

@@ -118,7 +118,7 @@ services:
     - "/dev/gpiochip0:/dev/gpiochip0"
     - "/dev/gpiochip4:/dev/gpiochip4"  # Add additional lines as needed for other chips
     volumes:
-    - ./vision_modules:/develop_ws/src/ros_mpc:rw
+    - ./vision_modules:/develop_ws/src/vision_modules:rw
     # - ./optimization:/develop_ws/src/optimization:rw
     # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
     # - ./unity_robotics_demo_msgs:/develop_ws/src/unity_robotics_demo_msgs:rw

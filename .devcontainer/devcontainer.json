@@ -1,0 +1,17 @@
+{
+    "name": "Development",
+    "build": {
+      "dockerfile": "Dockerfile",
+      "context": ".."
+    },
+    "extensions": [
+      "ms-python.python",
+      "ms-vscode.cpptools",
+      "ms-azuretools.vscode-docker"
+      // add additional extensions here
+    ],
+    "settings": {
+      // your custom settings
+    }
+  }
+  
