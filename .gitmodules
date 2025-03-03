@@ -15,5 +15,5 @@
   url = https://github.com/jn89b/pew_pew.git
 
 [submodule "vision_modules"]
-  path = pew_pew
-  url = https://github.com/jn89b/vision_modules.git
+	path = vision_modules
+	url = https://github.com/jn89b/vision_modules.git
