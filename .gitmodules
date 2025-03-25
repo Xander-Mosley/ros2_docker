@@ -13,3 +13,11 @@
 [submodule "pew_pew"]
   path = pew_pew
   url = https://github.com/jn89b/pew_pew.git
+
+[submodule "AircraftSim"]
+	path = AircraftSim
+	url = https://github.com/jn89b/AircraftSim.git
+
+[submodule "OptiTraj"]
+	path = OptiTraj
+	url = https://github.com/jn89b/OptiTraj.git
