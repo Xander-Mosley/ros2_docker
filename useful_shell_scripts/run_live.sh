@@ -12,7 +12,7 @@ tmux split-window -v -t 2
 tmux send-keys -t 0 './run_mavros_router.sh' C-m
 
 # Run mavros_node in pane 2
-tmux send-keys -t 1 'ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14550@127.0.0.1' C-m
+tmux send-keys -t 1 'ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14552@127.0.0.1' C-m
 
 # Run Drone.py in pane 3
 tmux send-keys -t 2 'ros2 run drone_ros Drone.py' C-m

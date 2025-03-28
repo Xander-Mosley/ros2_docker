@@ -21,3 +21,6 @@
 [submodule "OptiTraj"]
 	path = OptiTraj
 	url = https://github.com/jn89b/OptiTraj.git
+[submodule "rviz_drone"]
+	path = rviz_drone
+	url = https://github.com/jn89b/rviz_drone
