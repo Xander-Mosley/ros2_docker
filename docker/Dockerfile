@@ -1,5 +1,6 @@
-#FROM ros:humble-ros-core-jammy AS base
-FROM osrf/ros:humble-desktop-full AS base 
+## NOTE Comment one or the other jammy is for raspberry pi and full is for x86_64
+FROM ros:humble-ros-core-jammy AS base
+#FROM osrf/ros:humble-desktop-full AS base 
 
 # Install all dependencies in one layer and clean up apt caches
 RUN apt-get update && \
@@ -26,6 +27,7 @@ RUN apt-get update && \
     pkg-config \
     gcc \
     g++ \
+    ros-humble-camera-ros\    
     systemd && \
     rm -rf /var/lib/apt/lists/*
 
