@@ -1,6 +1,6 @@
 ## NOTE Comment one or the other jammy is for raspberry pi and full is for x86_64
-FROM ros:humble-ros-core-jammy AS base
-#FROM osrf/ros:humble-desktop-full AS base 
+#FROM ros:humble-ros-core-jammy AS base
+FROM osrf/ros:humble-desktop-full AS base 
 
 # Install all dependencies in one layer and clean up apt caches
 RUN apt-get update && \
@@ -65,6 +65,15 @@ RUN git clone https://github.com/mavlink-router/mavlink-router.git && \
     ./configure -C && \
     make -j$(nproc) && \
     make install
+
+RUN git clone https://github.com/jn89b/OptiTraj.git && \
+    cd OptiTraj && \
+    pip install -e . && \
+    cd ../ && \
+    git clone https://github.com/jn89b/AircraftSim.git && \
+    cd AircraftSim && \
+    pip install -e . && \
+    cd ../ 
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
