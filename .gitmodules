@@ -17,3 +17,6 @@
 [submodule "rviz_drone"]
 	path = rviz_drone
 	url = https://github.com/jn89b/rviz_drone.git
+[submodule "rl_ros"]
+	path = rl_ros
+	url = https://github.com/jn89b/rl_ros.git

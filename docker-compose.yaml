@@ -64,6 +64,8 @@ services:
       - ./pew_pew:/develop_ws/src/pew_pew:rw
       - ./ros2_template_package:/develop_ws/src/ros2_template_package:rw
       - ./rviz_drone:/develop_ws/src/rviz_drone:rw
+      - ./rl_ros:/develop_ws/src/rl_ros:rw
+      - ./rl_weights:/develop_ws/rl_weights:rw
       # - ./optimization:/develop_ws/src/optimization:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw

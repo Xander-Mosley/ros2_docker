@@ -1,2 +1,4 @@
 ardupilot/
 .vscode/
+*.db3
+rosbag*/

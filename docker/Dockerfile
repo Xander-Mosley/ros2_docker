@@ -66,6 +66,9 @@ RUN git clone https://github.com/mavlink-router/mavlink-router.git && \
     make -j$(nproc) && \
     make install
 
+RUN pip install "gymnasium[all]" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
+
+
 RUN git clone https://github.com/jn89b/OptiTraj.git && \
     cd OptiTraj && \
     pip install -e . && \
@@ -73,7 +76,10 @@ RUN git clone https://github.com/jn89b/OptiTraj.git && \
     git clone https://github.com/jn89b/AircraftSim.git && \
     cd AircraftSim && \
     pip install -e . && \
-    cd ../ 
+    cd ../ && \ 
+    git clone https://github.com/jn89b/jarvis.git && \
+    cd jarvis && \
+    pip install -e .    
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
