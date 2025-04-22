@@ -20,3 +20,6 @@
 [submodule "rl_ros"]
 	path = rl_ros
 	url = https://github.com/jn89b/rl_ros.git
+[submodule "apmuas_traj_ros"]
+	path = apmuas_traj_ros
+	url = https://github.com/aarohipatel11/apmuas_traj_ros.git
