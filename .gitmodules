@@ -20,3 +20,6 @@
 [submodule "rl_ros"]
 	path = rl_ros
 	url = https://github.com/jn89b/rl_ros.git
+[submodule "waypoint_manager"]
+	path = waypoint_manager
+	url = git@github.com:CeonJones/waypoint_manager.git
