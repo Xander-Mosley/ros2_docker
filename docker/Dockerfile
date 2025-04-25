@@ -66,7 +66,8 @@ RUN git clone https://github.com/mavlink-router/mavlink-router.git && \
     make -j$(nproc) && \
     make install
 
-RUN pip install "gymnasium[all]" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
+#RUN pip install "gymnasium[all]" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
+RUN pip install "gymnasium" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
 
 
 RUN git clone https://github.com/jn89b/OptiTraj.git && \
