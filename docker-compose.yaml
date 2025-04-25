@@ -17,8 +17,8 @@ services:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - NVIDIA_DRIVER_CAPABILITIES=all
-      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}       # Set ROS domain ID
-      - ROS_IP=${HOST_IP}                    # Advertise host IP for ROS 2
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0} # Set ROS domain ID
+      - ROS_IP=${HOST_IP} # Advertise host IP for ROS 2
     volumes:
       # Mount the source code and X11 socket for graphical programs.
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
@@ -51,10 +51,10 @@ services:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - NVIDIA_DRIVER_CAPABILITIES=all
-      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}       # Set ROS domain ID
-      - ROS_IP=${HOST_IP}                    # Advertise host IP for ROS 2
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0} # Set ROS domain ID
+      - ROS_IP=${HOST_IP} # Advertise host IP for ROS 2
     devices:
-      - "/dev/ttyACM0:/dev/ttyACM0"  # Port for the Pixhawk
+      - "/dev/ttyACM0:/dev/ttyACM0" # Port for the Pixhawk
       - "/dev/gpiochip0:/dev/gpiochip0"
       - "/dev/gpiochip4:/dev/gpiochip4" # Add additional lines as needed
     volumes:
@@ -66,6 +66,8 @@ services:
       - ./rviz_drone:/develop_ws/src/rviz_drone:rw
       - ./rl_ros:/develop_ws/src/rl_ros:rw
       - ./rl_weights:/develop_ws/rl_weights:rw
+      - ./waypoint_data:/develop_ws/waypoint_data:rw
+      - ./waypoint_manger:/develop_ws/src/waypoint_manager:rw
       # - ./optimization:/develop_ws/src/optimization:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
