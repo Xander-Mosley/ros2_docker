@@ -67,7 +67,7 @@ services:
       - ./rl_ros:/develop_ws/src/rl_ros:rw
       - ./rl_weights:/develop_ws/rl_weights:rw
       - ./waypoint_data:/develop_ws/waypoint_data:rw
-      - ./waypoint_manger:/develop_ws/src/waypoint_manager:rw
+      - ./waypoint_manager:/develop_ws/src/waypoint_manager:rw
       # - ./optimization:/develop_ws/src/optimization:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
