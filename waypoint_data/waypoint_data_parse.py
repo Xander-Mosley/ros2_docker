@@ -122,9 +122,10 @@ def getMsgType(cursor, topic_name, print_out=False):
 if __name__ == "__main__":
 
     # CHANGE THIS TO WHATEVER YOU WANT
-    bag_file = "/develop_ws/waypoint_data/rosbag2_2025_04_25-18_51_01/rosbag2_2025_04_25-18_51_01_0.db3"
+    bag_file = "/develop_ws/waypoint_data/rosbag2_2025_04_28-22_25_48/rosbag2_2025_04_28-22_25_48_0.db3"
     topic_odom = "/mavros/local_position/odom"
-    # trajectory_topic = "/trajectory"
+    trajectory_topic = "/trajectory"
+    
     output_csv = "/develop_ws/waypoint_data/synced_details.csv"
     output_traj = "/develop_ws/waypoint_data/synced_trajectory.csv"
     nano_seconds = 1e9
@@ -143,8 +144,8 @@ if __name__ == "__main__":
     # 4) Deserialize & build DataFrames with common origin
 
     # Read the trajectory topic
-    # t_traj, raw_traj = getAllMessagesInTopic(cursor, trajectory_topic, print_out=True)
-    # msg_type_traj = get_message(type_map[trajectory_topic])
+    t_traj, raw_traj = getAllMessagesInTopic(cursor, trajectory_topic, print_out=True)
+    msg_type_traj = get_message(type_map[trajectory_topic])
 
     origin = t_odom[0]
     odom_rows = []
@@ -188,30 +189,30 @@ if __name__ == "__main__":
 
     # record the command trajectory
     trajectory_rows = []
-    # for t_traj, blob in zip(t_traj, raw_traj):
-    #     rel_t = (t_traj - origin) / nano_seconds
-    #     msg = deserialize_message(blob, msg_type_traj)
-    #     idx = msg.idx
-    #     # x = msg.x[idx]
-    #     # y = msg.y[idx]
-    #     z = msg.z[idx]
-    #     roll_cmd = np.rad2deg(msg.roll[idx])
-    #     pitch_cmd = -np.rad2deg(msg.pitch[idx])
-    #     yaw_cmd = np.rad2deg(msg.yaw[idx])
-    #     dz_cmd = msg.z[idx]
+    for t_traj, blob in zip(t_traj, raw_traj):
+        rel_t = (t_traj - origin) / nano_seconds
+        msg = deserialize_message(blob, msg_type_traj)
+        idx = msg.idx
+        # x = msg.x[idx]
+        # y = msg.y[idx]
+        #z = msg.z[idx]
+        roll_cmd = np.rad2deg(msg.roll[idx])
+        pitch_cmd = -np.rad2deg(msg.pitch[idx])
+        yaw_cmd = np.rad2deg(msg.yaw[idx])
+        #dz_cmd = msg.z[idx]
 
-    #     trajectory_rows.append(
-    #         {
-    #             "timestamp": rel_t,
-    #             "z_cmd": z,
-    #             "roll_cmd": roll_cmd,
-    #             "pitch_cmd": pitch_cmd,
-    #             "yaw_cmd": yaw_cmd,
-    #             "dz_cmd": dz_cmd,
-    #         }
-    #     )
+        trajectory_rows.append(
+            {
+                "timestamp": rel_t,
+                #"z_cmd": z,
+                "roll_cmd": roll_cmd,
+                "pitch_cmd": pitch_cmd,
+                "yaw_cmd": yaw_cmd,
+                #"dz_cmd": dz_cmd,
+            }
+        )
 
-    # trajectory_df = pd.DataFrame(trajectory_rows)
+    trajectory_df = pd.DataFrame(trajectory_rows)
 
     # policy_trajectory_rows = []
     # for t_policy, blob in zip(t_policy, raw_policy):
@@ -222,8 +223,8 @@ if __name__ == "__main__":
     #     policy_trajectory_rows.append({"timestamp": rel_t, "policy": policy})
 
     # policy_trajectory_df = pd.DataFrame(policy_trajectory_rows)
-    # # close DB
-    # close(conn)
+    # close DB
+    close(conn)
 
     # save odom data to CSV
     odom_df.to_csv(output_csv, index=False)
@@ -236,8 +237,7 @@ if __name__ == "__main__":
     # trajectory_df.sort_values("timestamp", inplace=True)
 
     synced = pd.merge_asof(
-        odom_df, on="timestamp", direction="nearest", tolerance=tolerance_seconds
-    )
+        odom_df, trajectory_df, on="timestamp", direction="nearest", tolerance=tolerance_seconds)
 
     synced.to_csv(output_csv, index=False)
 

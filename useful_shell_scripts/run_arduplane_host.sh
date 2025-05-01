@@ -10,5 +10,5 @@ altitude=0
 heading_degree=180
 
 cd ../
-cd /home/cuav/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
+cd /home/cjz86/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
 ../Tools/autotest/sim_vehicle.py -l$latitude,$longitude,$altitude,$heading_degree --map --console --out 127.0.0.1:14551 --out 127.0.0.1:14552 #These ports will be snowflake stuff 

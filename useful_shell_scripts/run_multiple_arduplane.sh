@@ -4,7 +4,7 @@ set -euo pipefail
 SESSION="multi_sitl"
 
 cd ../
-cd /home/justin/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
+cd /home/cjz86/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
 
 # Create a new tmux session, detached, with window name "sitl"
 tmux new-session -d -s $SESSION -n sitl
