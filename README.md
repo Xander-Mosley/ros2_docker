@@ -20,6 +20,7 @@ docker compose build
 Now you need to pull out the submodules to make this work in the ros2 repo 
 ```
 git submodule update --init --recursive
+git pull --recurse-submodules
 ```
 
 If you are running Software In The Loop, and have not installed ardupilot you can install ardupilot with the shell script provided by running the following command, this basically sets you up to run Ardupilot SITL

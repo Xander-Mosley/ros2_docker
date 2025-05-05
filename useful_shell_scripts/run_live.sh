@@ -1,24 +1,35 @@
 #!/bin/bash
 
-# Start a new tmux session and window
-tmux new-session -d -s MavrosSession
+SESSION="MavrosSession"
 
-# Split the window into four horizontal panes
-tmux split-window -h
-tmux split-window -v -t 0
-tmux split-window -v -t 2
+# 1) Start a new tmux session (detached), killing any old one with the same name
+tmux has-session -t $SESSION 2>/dev/null && tmux kill-session -t $SESSION
+tmux new-session -d -s $SESSION
 
-# Navigate and run the script in pane 1
-tmux send-keys -t 0 './run_mavros_router.sh' C-m
+# 2) Split the window into four panes:
+#    - Split the original pane (0) horizontally into panes 0 & 1
+tmux split-window -h -t $SESSION
+#    - Split pane 0 vertically into panes 0 & 2
+tmux split-window -v -t $SESSION:0.0
+#    - Split pane 2 vertically into panes 2 & 3 (this is your pane 4)
+tmux split-window -v -t $SESSION:0.2
 
-# Run mavros_node in pane 2
-tmux send-keys -t 1 'ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14552@127.0.0.1' C-m
+# 3) Send commands to each pane:
+# Pane 1 (index 0): run your router script
+tmux send-keys -t $SESSION:0.0 './run_mavros_router.sh' C-m
 
-# Run Drone.py in pane 3
-tmux send-keys -t 2 'ros2 run drone_ros Drone.py' C-m
+# Pane 2 (index 1): launch mavros_node
+tmux send-keys -t $SESSION:0.1 'ros2 run mavros mavros_node --ros-args --param fcu_url:=udp://:14552@127.0.0.1' C-m
 
-# Select pane 4
-tmux select-pane -t 3
+# Pane 3 (index 2): run your Drone.py
+tmux send-keys -t $SESSION:0.2 'ros2 run drone_ros Drone.py' C-m
 
-# Attach to the tmux session
-tmux attach-session -d -t MavrosSession
+# Pane 4 (index 3): set message intervals
+tmux send-keys -t $SESSION:0.3 'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 32, message_rate: 50}"' C-m
+tmux send-keys -t $SESSION:0.3 'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 65, message_rate: 50}"' C-m
+
+# 4) Select pane 4 so you can see its output by default
+tmux select-pane -t $SESSION:0.3
+
+# 5) Attach to the session
+tmux attach -t $SESSION

@@ -208,25 +208,25 @@ if __name__ == "__main__":
         tolerance=tolerance_seconds
     )
     
-    # record the command trajectory
-    trajectory_rows = []
-    for t_traj, blob in zip(t_traj, raw_traj):
-        rel_t = (t_traj - origin) / nano_seconds
-        msg   = deserialize_message(blob, msg_type_traj)
-        idx = msg.idx
-        # x = msg.x[idx]
-        # y = msg.y[idx]
-        z = msg.z[idx]
-        roll_cmd = np.rad2deg(msg.roll[idx])
-        pitch_cmd = -np.rad2deg(msg.pitch[idx])
-        yaw_cmd = np.rad2deg(msg.yaw[idx])
-        dz_cmd = msg.z[idx]
+    # # record the command trajectory
+    # trajectory_rows = []
+    # for t_traj, blob in zip(t_traj, raw_traj):
+    #     rel_t = (t_traj - origin) / nano_seconds
+    #     msg   = deserialize_message(blob, msg_type_traj)
+    #     idx = msg.idx
+    #     # x = msg.x[idx]
+    #     # y = msg.y[idx]
+    #     z = msg.z[idx]
+    #     roll_cmd = np.rad2deg(msg.roll[idx])
+    #     pitch_cmd = -np.rad2deg(msg.pitch[idx])
+    #     yaw_cmd = np.rad2deg(msg.yaw[idx])
+    #     dz_cmd = msg.z[idx]
 
-        trajectory_rows.append({'timestamp': rel_t, 'z_cmd': z,
-                                'roll_cmd': roll_cmd, 'pitch_cmd': pitch_cmd,
-                                'yaw_cmd': yaw_cmd, 'dz_cmd': dz_cmd})
+    #     trajectory_rows.append({'timestamp': rel_t, 'z_cmd': z,
+    #                             'roll_cmd': roll_cmd, 'pitch_cmd': pitch_cmd,
+    #                             'yaw_cmd': yaw_cmd, 'dz_cmd': dz_cmd})
 
-    trajectory_df = pd.DataFrame(trajectory_rows)
+    # trajectory_df = pd.DataFrame(trajectory_rows)
     
     policy_trajectory_rows = []
     for t_policy, blob in zip(t_policy, raw_policy):
@@ -249,7 +249,7 @@ if __name__ == "__main__":
     odom_df.sort_values('timestamp',  inplace=True)
     pursuer_df.sort_values('timestamp', inplace=True)
     policy_trajectory_df.sort_values('timestamp', inplace=True)
-    trajectory_df.sort_values('timestamp', inplace=True)
+    #trajectory_df.sort_values('timestamp', inplace=True)
     
     synced = pd.merge_asof(
         odom_df,
@@ -261,16 +261,16 @@ if __name__ == "__main__":
     
     synced.to_csv(output_csv, index=False)
     
-    synched_traj = pd.merge_asof(
-        odom_df,
-        trajectory_df,
-        on='timestamp',
-        direction='nearest',
-        tolerance=tolerance_seconds
-    )
+    # synched_traj = pd.merge_asof(
+    #     odom_df,
+    #     trajectory_df,
+    #     on='timestamp',
+    #     direction='nearest',
+    #     tolerance=tolerance_seconds
+    # )
 
     synched_traj = pd.merge_asof(
-        synched_traj,
+        synced,
         policy_trajectory_df,
         on='timestamp',
         direction='nearest',
