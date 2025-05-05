@@ -31,4 +31,4 @@ echo "Endpoint 3: $IP2:$PORT3"
 echo "Endpoint 4: $IP2:$PORT4"
 
 # Execute mavlink-routerd with the provided settings
-mavlink-routerd -e $IP1:$PORT1 -e $IP2:$PORT2 -e 0.0.0.0:14550 $SERIAL_DEVICE:$BAUD_RATE 
+mavlink-routerd -e $IP1:$PORT1 -e $IP2:$PORT2 -e 0.0.0.0:14550 -e 10.223.2.2:14550 $SERIAL_DEVICE:$BAUD_RATE 

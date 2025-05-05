@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 if __name__ == "__main__":
 
     # Configuration CHANGE THIS TO WHATEVER YOU WANT 
-    bag_file            = '/develop_ws/rl_weights/rosbag2_2025_04_25-06_48_49/rosbag2_2025_04_25-06_48_49_0.db3'
+    bag_file            = '/develop_ws/rl_weights/rosbag2_2025_05_03-20_49_24/rosbag2_2025_05_03-20_49_24_0.db3'
     topic_odom          = '/mavros/local_position/odom'
     topic_pursuer       = '/pursuer/odometry'
     output_csv          = '/home/justin/coding_projects/ros2_trajectory_docker/rl_weights/synced_details.csv'
@@ -46,18 +46,18 @@ if __name__ == "__main__":
     labels = ['Roll', 'Pitch', 'Yaw', 'Airspeed', 'Z', 'Policy']
     ax[0].plot(time, synched_traj['roll_deg'], label='Roll Odom', color='blue')
     # roll command
-    ax[0].plot(time, synched_traj['roll_cmd'], label='Roll Cmd', color='red')
+    #ax[0].plot(time, synched_traj['roll_cmd'], label='Roll Cmd', color='red')
 
     ax[1].plot(time, synched_traj['pitch_deg'], label='Pitch Odom', color='blue')
-    ax[1].plot(time, synched_traj['pitch_cmd'], label='Pitch Cmd', color='red')
+    #ax[1].plot(time, synched_traj['pitch_cmd'], label='Pitch Cmd', color='red')
     
     ax[2].plot(time, synched_traj['yaw_deg'], label='Yaw Odom', color='blue')
-    ax[2].plot(time, synched_traj['yaw_cmd'], label='Yaw Cmd', color='red')
+    #ax[2].plot(time, synched_traj['yaw_cmd'], label='Yaw Cmd', color='red')
     
     ax[3].plot(time, synched_traj['airspeed'], label='Airspeed Odom', color='blue')
     
     ax[4].plot(time, synched_traj['z_odom'], label='Z Odom', color='blue')
-    ax[4].plot(time, synched_traj['z_cmd']+synched_traj['z_odom'], label='Z Cmd', color='red')
+    #ax[4].plot(time, synched_traj['z_cmd']+synched_traj['z_odom'], label='Z Cmd', color='red')
     
     ax[5].plot(time, synched_traj['policy'], label='Policy 0=Attack, 1=Avoid', color='blue')
     
@@ -69,35 +69,35 @@ if __name__ == "__main__":
         a.legend()
         
     # plot the lateral controls
-    fig, ax = plt.subplots(2, 1, figsize=(10, 5))
-    labels = ['Roll', 'Yaw']
-    ax[0].plot(time, synched_traj['roll_deg'], label='Roll Odom', color='blue')
-    ax[0].plot(time, synched_traj['roll_cmd'], label='Roll Cmd', color='red')
-    ax[1].plot(time, synched_traj['yaw_deg'], label='Yaw Odom', color='blue')
-    ax[1].plot(time, synched_traj['yaw_cmd'], label='Yaw Cmd', color='red')
+    # fig, ax = plt.subplots(2, 1, figsize=(10, 5))
+    # labels = ['Roll', 'Yaw']
+    # ax[0].plot(time, synched_traj['roll_deg'], label='Roll Odom', color='blue')
+    # ax[0].plot(time, synched_traj['roll_cmd'], label='Roll Cmd', color='red')
+    # ax[1].plot(time, synched_traj['yaw_deg'], label='Yaw Odom', color='blue')
+    # ax[1].plot(time, synched_traj['yaw_cmd'], label='Yaw Cmd', color='red')
     
-    for i , a in enumerate(ax):
-        a.set_xlabel('Time')
-        a.set_ylabel(labels[i])
-        a.grid()
-        a.legend()
+    # for i , a in enumerate(ax):
+    #     a.set_xlabel('Time')
+    #     a.set_ylabel(labels[i])
+    #     a.grid()
+    #     a.legend()
         
-    fig, ax = plt.subplots(3, 1, figsize=(10, 5))
-    labels = ['Pitch', 'Z', 'Airspeed']
-    ax[0].plot(time, synched_traj['pitch_deg'], label='Pitch Odom', color='blue')
-    ax[0].plot(time, synched_traj['pitch_cmd'], label='Pitch Cmd', color='red')
+    # fig, ax = plt.subplots(3, 1, figsize=(10, 5))
+    # labels = ['Pitch', 'Z', 'Airspeed']
+    # ax[0].plot(time, synched_traj['pitch_deg'], label='Pitch Odom', color='blue')
+    # ax[0].plot(time, synched_traj['pitch_cmd'], label='Pitch Cmd', color='red')
     
     
-    ax[1].plot(time, synched_traj['z_odom'], label='Z Odom', color='blue')
-    ax[1].plot(time, synched_traj['z_cmd']+synched_traj['z_odom'], label='Z Cmd', color='red')
+    # ax[1].plot(time, synched_traj['z_odom'], label='Z Odom', color='blue')
+    # ax[1].plot(time, synched_traj['z_cmd']+synched_traj['z_odom'], label='Z Cmd', color='red')
     
-    ax[2].plot(time, synched_traj['airspeed'], label='Airspeed Odom', color='blue')
+    # ax[2].plot(time, synched_traj['airspeed'], label='Airspeed Odom', color='blue')
     
-    for i, a in enumerate(ax):
-        a.set_xlabel('Time')
-        a.set_ylabel(labels[i])
-        a.grid()
-        a.legend()
+    # for i, a in enumerate(ax):
+    #     a.set_xlabel('Time')
+    #     a.set_ylabel(labels[i])
+    #     a.grid()
+    #     a.legend()
     
     # Plot the euclidean distance between odom and each pursuer
     
