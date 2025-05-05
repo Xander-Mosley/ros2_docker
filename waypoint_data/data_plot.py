@@ -11,7 +11,7 @@ if __name__ == "__main__":
     bag_file            = '/develop_ws/src/waypoint_manager/waypoint_manager/rosbag2_2025_04_28-19_07_19/rosbag2_2025_04_28-19_07_19_0.db3'
     topic_odom          = '/mavros/local_position/odom'
     #topic_pursuer       = '/pursuer/odometry'
-    output_csv          = '/develop_ws/waypoint_data/synced_details.csv'
+    output_csv          = 'waypoint_data/synced_details.csv'
     #traj_csv         = '/home/justin/coding_projects/ros2_trajectory_docker/rl_weights/synced_trajectory.csv'
     target_location = [-150, 150, 65]
     
@@ -21,10 +21,10 @@ if __name__ == "__main__":
     time = synced['timestamp'].to_numpy()
     # 7) Plot
     # make a 3D plot of the odom and pursuer data
-    #fig = plt.figure()
-    #ax  = fig.add_subplot(111, projection='3d')
-    #ax.scatter(synced['x_odom'][0], synced['y_odom'][0], synced['z_odom'][0], label='Odom Start', color='blue')
-    #ax.plot(synced['x_odom'], synced['y_odom'], synced['z_odom'], label='Odom', color='blue')
+    fig = plt.figure()
+    ax  = fig.add_subplot(111, projection='3d')
+    ax.scatter(synced['x_odom'][0], synced['y_odom'][0], synced['z_odom'][0], label='Odom Start', color='blue')
+    ax.plot(synced['x_odom'], synced['y_odom'], synced['z_odom'], label='Odom', color='blue')
     
     #ax.scatter(synced['x_purs'][0], synced['y_purs'][0], synced['z_purs'][0], label='Pursuer Start', color='red')
     #ax.plot(synced['x_purs'], synced['y_purs'], synced['z_purs'], label='Pursuer', color='red')

@@ -122,7 +122,7 @@ def getMsgType(cursor, topic_name, print_out=False):
 if __name__ == "__main__":
 
     # CHANGE THIS TO WHATEVER YOU WANT
-    bag_file = "/develop_ws/waypoint_data/rosbag2_2025_04_28-22_25_48/rosbag2_2025_04_28-22_25_48_0.db3"
+    bag_file = "/develop_ws/waypoint_data/rosbag2_2025_05_05-04_05_46/rosbag2_2025_05_05-04_05_46_0.db3"
     topic_odom = "/mavros/local_position/odom"
     trajectory_topic = "/trajectory"
     
@@ -228,7 +228,6 @@ if __name__ == "__main__":
 
     # save odom data to CSV
     odom_df.to_csv(output_csv, index=False)
-    print(f"Saved odom data to /develop_ws/rl_weights/odom_data.csv")
 
     ## USE THIS TO SYNCH YOUR STUFF TO MAKE SURE IT REMOVES ANY GAPS
     # 5) Sync with pandas.merge_asof
