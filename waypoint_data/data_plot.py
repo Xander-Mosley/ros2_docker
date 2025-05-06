@@ -2,13 +2,15 @@
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
 import matplotlib.pyplot as plt
+import datetime
 
-
+now = datetime.datetime.now()
+now_str = now.strftime("%Y-%m-%d %H:%M:%S")
 # ————————————————————————————————————————————————————————————
 if __name__ == "__main__":
 
     # Configuration CHANGE THIS TO WHATEVER YOU WANT 
-    bag_file            = '/develop_ws/src/waypoint_manager/waypoint_manager/rosbag2_2025_04_28-19_07_19/rosbag2_2025_04_28-19_07_19_0.db3'
+    bag_file            = '/develop_ws/rosbag2_2025_05_06-22_22_32/rosbag2_2025_05_06-22_22_32_0.db3'
     topic_odom          = '/mavros/local_position/odom'
     #topic_pursuer       = '/pursuer/odometry'
     output_csv          = 'waypoint_data/synced_details.csv'
@@ -21,10 +23,11 @@ if __name__ == "__main__":
     time = synced['timestamp'].to_numpy()
     # 7) Plot
     # make a 3D plot of the odom and pursuer data
-    fig = plt.figure()
-    ax  = fig.add_subplot(111, projection='3d')
+    fig1 = plt.figure()
+    ax  = fig1.add_subplot(111, projection='3d')
     ax.scatter(synced['x_odom'][0], synced['y_odom'][0], synced['z_odom'][0], label='Odom Start', color='blue')
-    ax.plot(synced['x_odom'], synced['y_odom'], synced['z_odom'], label='Odom', color='blue')
+    ax.plot(synced['x_odom'].to_numpy(), synced['y_odom'].to_numpy(), synced['z_odom'].to_numpy(), label='Odom', color='blue')
+    fig1.savefig(f"waypoint_data/3d_ploy{now_str}.png")
     
     #ax.scatter(synced['x_purs'][0], synced['y_purs'][0], synced['z_purs'][0], label='Pursuer Start', color='red')
     #ax.plot(synced['x_purs'], synced['y_purs'], synced['z_purs'], label='Pursuer', color='red')
@@ -42,7 +45,7 @@ if __name__ == "__main__":
     
     ## PLOT the trajectory
     # plot the roll pitch yaw airspeed
-    fig, ax = plt.subplots(6, 1, figsize=(10, 10))
+    fig2, ax = plt.subplots(6, 1, figsize=(10, 10))
     labels = ['Roll', 'Pitch', 'Yaw', 'Airspeed', 'Z', 'Policy']
     ax[0].plot(time, synced['roll_deg'].to_numpy(), label='Roll Odom', color='blue')
     
@@ -68,9 +71,10 @@ if __name__ == "__main__":
         a.set_ylabel(labels[i])
         a.grid()
         a.legend()
-        
+    fig2.savefig(f"waypoint_data/trajectory_plot{now_str}.png")
+    
     # plot the lateral controls
-    fig, ax = plt.subplots(2, 1, figsize=(10, 5))
+    fig3, ax = plt.subplots(2, 1, figsize=(10, 5))
     labels = ['Roll', 'Yaw']
     ax[0].plot(time, synced['roll_deg'].to_numpy(), label='Roll Odom', color='blue')
     ax[0].plot(time, synced['roll_cmd'].to_numpy(), label='Roll Cmd', color='red')
@@ -82,8 +86,9 @@ if __name__ == "__main__":
         a.set_ylabel(labels[i])
         a.grid()
         a.legend()
+    fig3.savefig(f"waypoint_data/lateral_controls{now_str}.png")
         
-    fig, ax = plt.subplots(3, 1, figsize=(10, 5))
+    fig4, ax = plt.subplots(3, 1, figsize=(10, 5))
     labels = ['Pitch', 'Z', 'Airspeed']
     ax[0].plot(time, synced['pitch_deg'].to_numpy(), label='Pitch Odom', color='blue')
     ax[0].plot(time, synced['pitch_cmd'].to_numpy(), label='Pitch Cmd', color='red')
@@ -99,6 +104,7 @@ if __name__ == "__main__":
         a.set_ylabel(labels[i])
         a.grid()
         a.legend()
+    fig4.savefig(f"waypoint_data/pitch_z_airspeed{now_str}.png")
     
     # Plot the euclidean distance between odom and each pursuer
     
@@ -121,8 +127,6 @@ if __name__ == "__main__":
         #a.grid()
         #a.legend()
     
+    
     plt.tight_layout()
-    plt.savefig('waypoint_data_plot1.png')
-    plt.savefig('waypoint_data_plot2.png')
-    plt.savefig('waypoint_data_plot3.png')
     plt.show()
