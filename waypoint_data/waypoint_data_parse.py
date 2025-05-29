@@ -122,7 +122,7 @@ def getMsgType(cursor, topic_name, print_out=False):
 if __name__ == "__main__":
 
     # CHANGE THIS TO WHATEVER YOU WANT
-    bag_file = "/develop_ws/waypoint_data/rosbag2_2025_05_05-04_05_46/rosbag2_2025_05_05-04_05_46_0.db3"
+    bag_file = "/develop_ws/rosbag2_2025_05_06-22_22_32/rosbag2_2025_05_06-22_22_32_0.db3"
     topic_odom = "/mavros/local_position/odom"
     trajectory_topic = "/trajectory"
     
