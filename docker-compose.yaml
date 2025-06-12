@@ -70,6 +70,12 @@ services:
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
       # - ./unity_robotics_demo_msgs:/develop_ws/src/unity_robotics_demo_msgs:rw
+      - ./apmuas_traj_ros:/develop_ws/src/apmuas_traj_ros:rw
+      - ./apmuas_data:/develop_ws/apmuas_data:rw
+      - ./apmuas_ros:/develop_ws/src/apmuas_ros:rw
+
+
+
     command: sleep infinity
     logging:
       options:

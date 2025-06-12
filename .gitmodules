@@ -23,3 +23,6 @@
 [submodule "apmuas_traj_ros"]
 	path = apmuas_traj_ros
 	url = https://github.com/aarohipatel11/apmuas_traj_ros.git
+[submodule "apmuas_ros"]
+	path = apmuas_ros
+	url = https://github.com/aarohipatel11/apmuas_ros.git
