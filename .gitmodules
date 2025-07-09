@@ -23,3 +23,9 @@
 [submodule "waypoint_manager"]
 	path = waypoint_manager
 	url = https://github.com/CeonJones/waypoint_manager.git
+[submodule "ros2_sid"]
+	path = ros2_sid
+	url = https://github.com/Xander-Mosley/ros2_sid.git
+[submodule "apmuas_ros"]
+	path = apmuas_ros
+	url = https://github.com/aarohipatel11/apmuas_ros.git
