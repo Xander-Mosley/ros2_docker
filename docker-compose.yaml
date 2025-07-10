@@ -69,6 +69,8 @@ services:
       - ./waypoint_data:/develop_ws/waypoint_data:rw
       - ./mpc_data:/develop_ws/mpc_data:rw
       - ./waypoint_manager:/develop_ws/src/waypoint_manager:rw
+      - ./ros2_sid:/develop_ws/src/ros2_sid:rw
+      - ./apmuas_ros:/develop_ws/src/apmuas_ros:rw
       # - ./optimization:/develop_ws/src/optimization:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
