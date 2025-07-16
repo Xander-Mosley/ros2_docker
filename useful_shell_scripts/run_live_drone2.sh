@@ -22,12 +22,12 @@ tmux send-keys -t $SESSION:0.0 './run_mavros_router.sh' C-m
 tmux send-keys -t $SESSION:0.1 'ros2 run mavros mavros_node \
   --ros-args \
     -r __ns:=/uav2 \
-    --param fcu_url:=udp://:14552@ \
+    --param fcu_url:=udp://:14555@ \
     --param fcu_protocol:=v2.0 \
     --param target_system_id:=2' C-m
 
 # Pane 3 (index 2): run your Drone.py
-tmux send-keys -t $SESSION:0.2 'ros2 run drone_ros Drone.py' C-m
+tmux send-keys -t $SESSION:0.2 'ros2 run drone_ros Drone2.py' C-m
 
 # Pane 4 (index 3): set message intervals
 tmux send-keys -t $SESSION:0.3 'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 32, message_rate: 50}"' C-m

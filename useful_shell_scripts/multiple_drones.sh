@@ -22,10 +22,15 @@ latitude=38.69625
 longitude=-94.2581944
 altitude=0
 heading_degree=180
+LOCAL_BASE_PORT=${5:-14550}
 
 # compute the two ports for this instance
 PORT1=$(( GCS_BASE_PORT + INSTANCE*2 ))
 PORT2=$(( PORT1 + 1 ))
+LOCAL_PORT1=$(( LOCAL_BASE_PORT + INSTANCE*3 ))
+LOCAL_PORT2=$(( LOCAL_BASE_PORT + INSTANCE*3 + 1 ))
+LOCAL_PORT3=$(( LOCAL_BASE_PORT + INSTANCE*3 + 2 ))
+LOCAL_PORT4=$(( LOCAL_BASE_PORT + INSTANCE*3 + 3 ))
 
 # go to the ArduPlane directory
 cd /home/justin/coding_projects/ros2_trajectory_docker/ardupilot/ArduPlane
@@ -38,6 +43,7 @@ cd /home/justin/coding_projects/ros2_trajectory_docker/ardupilot/ArduPlane
     --map --console \
     --out $GCS_IP:$PORT1 \
     --out $GCS_IP:$PORT2 \
-    --out 127.0.0.1:14550 \
-    --out 127.0.0.1:14551 \
-    --out 127.0.0.1:14552 
+    --out 127.0.0.1:${LOCAL_PORT1} \
+    --out 127.0.0.1:${LOCAL_PORT2} \
+    --out 127.0.0.1:${LOCAL_PORT3} \
+    --out 127.0.0.1:${LOCAL_PORT4}

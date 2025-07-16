@@ -25,8 +25,16 @@ tmux send-keys -t $SESSION:0.1 'ros2 run mavros mavros_node --ros-args --param f
 tmux send-keys -t $SESSION:0.2 'ros2 run drone_ros Drone.py' C-m
 
 # Pane 4 (index 3): set message intervals
-tmux send-keys -t $SESSION:0.3 'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 32, message_rate: 50}"' C-m
-tmux send-keys -t $SESSION:0.3 'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 65, message_rate: 50}"' C-m
+# IMU streams
+tmux send-keys -t $SESSION:0.3 \
+  'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 26, message_rate: 50.0}"' C-m
+tmux send-keys -t $SESSION:0.3 \
+  'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 27, message_rate: 50.0}"' C-m
+tmux send-keys -t $SESSION:0.3 \
+  'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 107, message_rate: 50.0}"' C-m
+# RC-out (servo outputs)
+tmux send-keys -t $SESSION:0.3 \
+  'ros2 service call /mavros/set_message_interval mavros_msgs/srv/MessageInterval "{message_id: 36, message_rate: 50.0}"' C-m
 
 # 4) Select pane 4 so you can see its output by default
 tmux select-pane -t $SESSION:0.3
