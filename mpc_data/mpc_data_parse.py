@@ -111,7 +111,7 @@ def getMsgType(cursor, topic_name, print_out=False):
 if __name__ == "__main__":
 
     # CHANGE THIS TO WHATEVER YOU WANT 
-    bag_file            = '/develop_ws/mpc_data/rosbag2_2025_04_30-05_51_20/rosbag2_2025_04_30-05_51_20_0.db3'
+    bag_file            = '/develop_ws/mpc_data/20250716-162519/20250716-162519_0.db3'
     
     topic_odom          = '/mavros/local_position/odom'
     trajectory_topic    = '/trajectory'
@@ -172,11 +172,11 @@ if __name__ == "__main__":
         idx = msg.idx
         # x = msg.x[idx]
         # y = msg.y[idx]
-        z = msg.z[idx]
+        z = 0.0 # msg.z[idx]
         roll_cmd = np.rad2deg(msg.roll[idx])
         pitch_cmd = -np.rad2deg(msg.pitch[idx])
         yaw_cmd = np.rad2deg(msg.yaw[idx])
-        dz_cmd = msg.z[idx]
+        dz_cmd = 0.0 #msg.z[idx]
 
         trajectory_rows.append({'timestamp': rel_t, 'z_cmd': z,
                                 'roll_cmd': roll_cmd, 'pitch_cmd': pitch_cmd,
