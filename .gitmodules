@@ -29,3 +29,6 @@
 [submodule "apmuas_ros"]
 	path = apmuas_ros
 	url = https://github.com/aarohipatel11/apmuas_ros.git
+[submodule "precision-delivery"]
+	path = precision-delivery
+	url = https://github.com/CeonJones/precision-delivery.git
