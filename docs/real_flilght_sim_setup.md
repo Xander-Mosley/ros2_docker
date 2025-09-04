@@ -1,0 +1,14 @@
+# Real Flight Simulator Setup
+- Need to forward ip address from Mission Planner that has Real Flight collected (refer to Ankith's stuff)
+- On Mission Planner Ctrl+F 
+- Click on Mavlink 
+- In Mavlink window:
+    - Click on a row
+    - Then click on drop down next to Connect
+        - Select UDP Client
+        - Then hit the green button connect
+        - Enter the IP address you want to send OUTBOUND
+        - Hit connect
+        - You might need to exit the window and go back to the mavlink window
+        - Once you do that it the Connect button should now say Stop 
+- Now you are good to go to do whatever you want, the ip address from real flight should be forwarded 

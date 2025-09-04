@@ -10,5 +10,5 @@ altitude=0
 heading_degree=180
 
 cd ../
-cd /home/justin/coding_projects/ros2_trajectory_docker/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
-../Tools/autotest/sim_vehicle.py -l$latitude,$longitude,$altitude,$heading_degree --map --console --out 127.0.0.1:14551 --out 127.0.0.1:14552 --out 192.168.1.107:14551 --out 192.168.1.107:14552 #These ports will be snowflake stuff 
+cd /home/justin/ardupilot/ArduPlane # change this to the directory of your ardupilot stuff  
+../Tools/autotest/sim_vehicle.py -l$latitude,$longitude,$altitude,$heading_degree --map --console --out 127.0.0.1:14551 --out 127.0.0.1:14552 --out 127.0.0.1:14553 --out 192.168.1.107:14551 --out 192.168.1.107:14552 #These ports will be snowflake stuff 

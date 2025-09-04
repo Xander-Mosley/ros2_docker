@@ -17,11 +17,11 @@ PORT1=${4:-14550}
 IP2=${5:-127.0.0.1}
 
 # Assign the sixth argument to PORT2, default to 14550 if not provided
-PORT2=${6:-14550}
-PORT3=${7:-14551}
-PORT4=${8:-14552}
+PORT2=${6:-14550} # This is used for GCS as well as companion computer
+PORT3=${7:-14551} # This is used for Drone.py
+PORT4=${8:-14552} # This is used for mavros
 PORT5=${9:-14553}
-PORT6=${10:-14553}
+PORT6=${10:-14554}
 
 # Echo the configuration for confirmation
 echo "Starting mavlink-routerd with the following configuration:"
