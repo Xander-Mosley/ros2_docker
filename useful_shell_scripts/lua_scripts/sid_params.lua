@@ -15,11 +15,12 @@ SID_DONE:
 - 0 Not done
 - 1 In progress
 - 2 Done 
-
 --]]
 assert(param:add_param(PARAM_TABLE_KEY, 1, 'TYPE', 0), "failed to add SID_TYPE")
 assert(param:add_param(PARAM_TABLE_KEY, 2, 'DONE', 0), "failed to add SID_DONE")
-
+-- This is stupid but adding the source parameter range as well in here
+assert(param:add_param(PARAM_TABLE_KEY, 3, 'DE_RANGE', 10), "failed to add SID_DE_RANGE")
+assert(param:add_param(PARAM_TABLE_KEY, 4, 'DE_BOUND', 5), "failed to add SID_DE_BOUND")
 -- ---- Parameter handles ----
 local SID_TYPE = Parameter()
 SID_TYPE:init("SID_TYPE")
@@ -27,10 +28,18 @@ SID_TYPE:init("SID_TYPE")
 local SID_DONE = Parameter()
 SID_DONE:init("SID_DONE")
 
+local SID_DE_RANGE = Parameter()
+SID_DE_RANGE:init("SID_DE_RANGE")
+
+local SID_DE_BOUND = Parameter()
+SID_DE_BOUND:init("SID_DE_BOUND")
+
 -- ---- State (last seen values) ----
 local last = {
   SID_TYPE = SID_TYPE:get(),
   SID_DONE = SID_DONE:get()
+  SID_DE_RANGE = SID_DE_RANGE:get(),
+  SID_DE_BOUND = SID_DE_BOUND:get()
 }
 
 -- severity: 6 = MAV_SEVERITY_INFO
@@ -48,6 +57,8 @@ local function update()
   -- Read current values
   local cur_type = SID_TYPE:get()
   local cur_done = SID_DONE:get()
+  local cur_de_range = SID_DE_RANGE:get()
+  local cur_de_bound = SID_DE_BOUND:get()
 
   -- Compare and notify if changed
   if cur_type ~= last.SID_TYPE then
