@@ -1,6 +1,6 @@
 ## NOTE Comment one or the other jammy is for raspberry pi and full is for x86_64
-FROM ros:humble-ros-base-jammy AS base
-#FROM osrf/ros:humble-desktop-full AS base 
+#FROM ros:humble-ros-base-jammy AS base
+FROM osrf/ros:humble-desktop-full AS base 
 
 # Install all dependencies in one layer and clean up apt caches
 RUN apt-get update && \
@@ -14,6 +14,7 @@ RUN apt-get update && \
     python3-rosdep \
     python3-vcstool \
     vim \
+    ros-humble-rosbridge-server \  
     ros-humble-mavros \
     wget \
     libblas-dev \
@@ -69,7 +70,6 @@ RUN git clone https://github.com/mavlink-router/mavlink-router.git && \
 #RUN pip install "gymnasium[all]" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
 RUN pip install "gymnasium" "ray[tune]" torch torchvision torchaudio dm_tree stable_baselines3 
 
-
 RUN git clone https://github.com/jn89b/OptiTraj.git && \
     cd OptiTraj && \
     pip install -e . && \
@@ -78,9 +78,7 @@ RUN git clone https://github.com/jn89b/OptiTraj.git && \
     cd AircraftSim && \
     pip install -e . && \
     cd ../ && \ 
-    git clone https://github.com/jn89b/jarvis.git && \
-    cd jarvis && \
-    pip install -e .    
+    git clone https://github.com/jn89b/jarvis.git 
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
@@ -99,7 +97,8 @@ WORKDIR /develop_ws/src
 RUN cd /develop_ws/ \
     && colcon build --symlink-install \
     && source install/setup.bash  \
-    && apt-get update && apt-get install -y tmux 
+    && apt-get update && apt-get install -y tmux
+    # && apt-get install ros-humble-rosbridge-server
 
  # Set up the entrypoint
 COPY ./docker/entrypoint.sh ./useful_shell_scripts/run_mavros_router.sh /
