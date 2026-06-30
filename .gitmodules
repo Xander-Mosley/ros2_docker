@@ -29,3 +29,21 @@
 [submodule "apmuas_ros"]
 	path = apmuas_ros
 	url = https://github.com/aarohipatel11/apmuas_ros.git
+[submodule "uas_mavros_state_adaptor"]
+	path = uas_mavros_state_adaptor
+	url = https://github.com/jn89b/uas_mavros_state_adaptor.git
+[submodule "uas_core"]
+	path = uas_core
+	url = https://github.com/jn89b/uas_core.git
+[submodule "uas_command_arbiter"]
+	path = uas_command_arbiter
+	url = https://github.com/jn89b/uas_command_arbiter.git
+[submodule "uas_safety_supervisor"]
+	path = uas_safety_supervisor
+	url = https://github.com/jn89b/uas_safety_supervisor.git
+[submodule "uas_pymavlink_command_gateway"]
+	path = uas_pymavlink_command_gateway
+	url = https://github.com/jn89b/uas_pymavlink_command_gateway.git
+[submodule "uas_mission_packages"]
+	path = uas_mission_packages
+	url = https://github.com/jn89b/uas_mission_packages.git

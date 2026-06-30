@@ -76,11 +76,7 @@ RUN git clone https://github.com/jn89b/OptiTraj.git && \
     cd ../ && \
     git clone https://github.com/jn89b/AircraftSim.git && \
     cd AircraftSim && \
-    pip install -e . && \
-    cd ../ && \ 
-    git clone https://github.com/jn89b/jarvis.git && \
-    cd jarvis && \
-    pip install -e .    
+    pip install -e . 
 
 COPY ./docker/entrypoint.sh /
 ENTRYPOINT [ "/entrypoint.sh" ]
