@@ -4,28 +4,30 @@ set -euo pipefail
 # Usage:
 # ./run_mavlink_router_udp.sh \
 #   [INPUT_BIND_IP] [INPUT_PORT] \
-#   [GCS_IP] [GCS_PORT] \
-#   [LOCAL_IP] [LOCAL_PORT_1] [LOCAL_PORT_2] \
-#   [LOCAL_PORT_3] [LOCAL_PORT_4] [LOCAL_PORT_5]
+#   [IP1] [PORT1] \
+#   [IP2] [PORT2] [PORT3] [PORT4] [PORT5] [PORT6]
 
-# MAVLink UDP source that feeds this router.
-# Your upstream sender must transmit MAVLink to <this-computer-ip>:INPUT_PORT.
-INPUT_BIND_IP=${1:-0.0.0.0}
-INPUT_PORT=${2:-14540}
+# UDP MAVLink input.
+# Upstream MAVLink sender should send to INPUT_BIND_IP:INPUT_PORT.
+#
+# Use 127.0.0.1 when the sender is on this same computer.
+# Use 0.0.0.0 when another device on the network sends MAVLink here.
+INPUT_BIND_IP=${1:-127.0.0.1}
+INPUT_PORT=${2:-14560}
 
 # Remote GCS / ATAK endpoint
 IP1=${3:-192.168.253.143}
 PORT1=${4:-14550}
 
-# Local companion-computer consumers
+# Local companion-computer endpoints
 IP2=${5:-127.0.0.1}
-PORT2=${6:-14550}  # GCS / local companion consumer
-PORT3=${7:-14551}  # drone.py
-PORT4=${8:-14552}  # MAVROS
+PORT2=${6:-14550}   # Local GCS / companion consumer
+PORT3=${7:-14551}   # drone.py
+PORT4=${8:-14552}   # MAVROS
 PORT5=${9:-14553}
 PORT6=${10:-14554}
 
-# Other fixed network endpoints
+# Fixed network endpoints
 IP3=${11:-10.223.2.2}
 PORT7=${12:-14550}
 
@@ -41,18 +43,16 @@ if ! command -v mavlink-routerd >/dev/null 2>&1; then
 fi
 
 echo "Starting mavlink-routerd with UDP input:"
-echo "  Input listener: ${INPUT_BIND_IP}:${INPUT_PORT}"
-echo "  Remote endpoint: ${IP1}:${PORT1}"
-echo "  Local endpoints:"
-echo "    ${IP2}:${PORT2}"
-echo "    ${IP2}:${PORT3}"
-echo "    ${IP2}:${PORT4}"
-echo "    ${IP2}:${PORT5}"
-echo "    ${IP2}:${PORT6}"
-echo "  Fixed endpoints:"
-echo "    ${IP3}:${PORT7}"
-echo "    ${IP4}:${PORT8}"
-echo "    ${IP5}:${PORT9}"
+echo "UDP Input:  ${INPUT_BIND_IP}:${INPUT_PORT}"
+echo "Endpoint 1: ${IP1}:${PORT1}"
+echo "Endpoint 2: ${IP2}:${PORT2}"
+echo "Endpoint 3: ${IP2}:${PORT3}"
+echo "Endpoint 4: ${IP2}:${PORT4}"
+echo "Endpoint 5: ${IP2}:${PORT5}"
+echo "Endpoint 6: ${IP2}:${PORT6}"
+echo "Endpoint 7: ${IP3}:${PORT7}"
+echo "Endpoint 8: ${IP4}:${PORT8}"
+echo "Endpoint 9: ${IP5}:${PORT9}"
 
 exec mavlink-routerd \
     -e "${IP1}:${PORT1}" \

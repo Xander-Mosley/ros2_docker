@@ -15,6 +15,7 @@ RUN apt-get update && \
     python3-vcstool \
     vim \
     ros-humble-mavros \
+    ros-humble-mavros-extras \
     wget \
     libblas-dev \
     liblapack-dev \
@@ -27,7 +28,7 @@ RUN apt-get update && \
     pkg-config \
     gcc \
     g++ \
-    ros-humble-camera-ros\    
+    ros-humble-camera-ros \    
     systemd && \
     rm -rf /var/lib/apt/lists/*
 

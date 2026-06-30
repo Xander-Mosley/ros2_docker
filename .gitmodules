@@ -47,3 +47,9 @@
 [submodule "uas_mission_packages"]
 	path = uas_mission_packages
 	url = https://github.com/jn89b/uas_mission_packages.git
+[submodule "uas_planner"]
+	path = uas_planner
+	url = https://github.com/jn89b/uas_planner.git
+[submodule "uas_guidance"]
+	path = uas_guidance
+	url = https://github.com/jn89b/uas_guidance.git
