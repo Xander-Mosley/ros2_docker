@@ -38,7 +38,7 @@ tmux send-keys -t $SESSION:0.3 \
 
 # 4) Select pane 4 so you can see its output by default
 tmux select-pane -t $SESSION:0.3
-tmux send-keys -t $SESSION:0.3 'ros2 run uas_mission_input mission_request_cli   --mavlink udp:127.0.0.1:14551   --continuous   --save-json /develop_ws/latest_fc_mission.json' C-m
+tmux send-keys -t $SESSION:0.3 'ros2 run uas_mission_input mission_request_cli   --mavlink udp:127.0.0.1:14553   --continuous   --save-json /develop_ws/latest_fc_mission.json' C-m
 
 # 5) Attach to the session
 tmux attach -t $SESSION
