@@ -51,7 +51,7 @@ echo "Endpoint 4: ${IP2}:${PORT4}"
 echo "Endpoint 5: ${IP2}:${PORT5}"
 echo "Endpoint 6: ${IP2}:${PORT6}"
 echo "Endpoint 7: ${IP3}:${PORT7}"
-echo "Endpoint 8: ${IP4}:${PORT8}"
+echo "Endpoint 8: ${IP4}:${PORT8}"  
 echo "Endpoint 9: ${IP5}:${PORT9}"
 
 exec mavlink-routerd \

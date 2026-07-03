@@ -72,15 +72,17 @@ services:
       - ./waypoint_manager:/develop_ws/src/waypoint_manager:rw
       - ./ros2_sid:/develop_ws/src/ros2_sid:rw
       - ./apmuas_ros:/develop_ws/src/apmuas_ros:rw
-      - ./uas_core:/develop_ws/src/uas_core:rw
-      - ./uas_pymavlink_command_gateway:/develop_ws/src/uas_pymavlink_command_gateway:rw
-      - ./uas_safety_supervisor:/develop_ws/src/uas_safety_supervisor:rw
-      - ./uas_command_arbiter:/develop_ws/src/uas_command_arbiter:rw
-      - ./uas_bringup:/develop_ws/src/uas_bringup:rw
-      - ./uas_mavros_state_adaptor:/develop_ws/src/uas_mavros_state_adaptor:rw
-      - ./uas_mission_packages:/develop_ws/src/uas_mission_packages:rw
-      - ./uas_planner:/develop_ws/src/uas_planner:rw
-      - ./uas_guidance:/develop_ws/src/uas_guidance:rw
+      - ./uas_autonomy_stack:/develop_ws/src/uas_autonomy_stack:rw
+      # - ./uas_core:/develop_ws/src/uas_core:rw
+      # - ./uas_pymavlink_command_gateway:/develop_ws/src/uas_pymavlink_command_gateway:rw
+      # - ./uas_safety_supervisor:/develop_ws/src/uas_safety_supervisor:rw
+      # - ./uas_command_arbiter:/develop_ws/src/uas_command_arbiter:rw
+      # - ./uas_bringup:/develop_ws/src/uas_bringup:rw
+      # - ./uas_mavros_state_adaptor:/develop_ws/src/uas_mavros_state_adaptor:rw
+      # - ./uas_mission_packages:/develop_ws/src/uas_mission_packages:rw
+      # - ./uas_planner:/develop_ws/src/uas_planner:rw
+      # - ./uas_guidance:/develop_ws/src/uas_guidance:rw
+      # # 
       # - ./optimization:/develop_ws/src/optimization:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
       # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw

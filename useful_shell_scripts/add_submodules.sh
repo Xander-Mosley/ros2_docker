@@ -8,6 +8,9 @@ modules=(
   uas_safety_supervisor
   uas_pymavlink_command_gateway
   uas_mission_packages
+  uas_planner
+  uas_guidance
+  uas_bringup
 )
 
 for module in "${modules[@]}"; do

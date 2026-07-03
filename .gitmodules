@@ -29,3 +29,9 @@
 [submodule "apmuas_ros"]
 	path = apmuas_ros
 	url = https://github.com/aarohipatel11/apmuas_ros.git
+[submodule "uas_autonomy_stack"]
+	path = uas_autonomy_stack
+	url = https://github.com/jn89b/uas_autonomy_stack.git
+[submodule "Micro-XRCE-DDS-Gen"]
+	path = Micro-XRCE-DDS-Gen
+	url = https://github.com/eProsima/Micro-XRCE-DDS-Gen.git
