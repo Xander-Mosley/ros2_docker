@@ -1,62 +1,105 @@
 services:
-  # Base image containing dependencies.
   base:
-    image: template:base
+    image: ros2_trajectory:base
     build:
       context: .
       dockerfile: docker/Dockerfile
       target: base
-    # Interactive shell
+      network: host
     stdin_open: true
     tty: true
-    # Networking and IPC for ROS 2
     network_mode: host
     ipc: host
-    # Allows graphical programs in the container.
     environment:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - NVIDIA_DRIVER_CAPABILITIES=all
-      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0} # Set ROS domain ID
-      - ROS_IP=${HOST_IP} # Advertise host IP for ROS 2
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - ROS_IP=${HOST_IP}
     volumes:
-      # Mount the source code and X11 socket for graphical programs.
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
     command: sleep infinity
     logging:
       options:
-        max-size: 50m # maximum size of log file before rotation
+        max-size: 50m
 
-  # develop image containing the example source code.
-  develop:
+  hsl:
     extends: base
-    image: template:develop
+    image: ros2_trajectory:hsl
     build:
       context: .
       dockerfile: docker/Dockerfile
-      target: develop
-    # Interactive shell
-    stdin_open: true
-    tty: true
-    privileged: true
-    # Networking and IPC for ROS 2
-    network_mode: host
-    ipc: host
-    # (Port definitions are optional with host networking; they're typically unnecessary)
-    ports:
-      - "10000:10000"
-      - "14550:14550"
-      - "14551:14551"
+      target: hsl
+      network: host
+
+  mavlink_router:
+    extends: base
+    image: ros2_trajectory:mavlink_router
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: mavlink_router
+      network: host
+
+  # simlibs:
+  #   extends: base
+  #   image: ros2_trajectory:simlibs
+  #   build:
+  #     context: .
+  #     dockerfile: docker/Dockerfile
+  #     target: simlibs
+  #     network: host
+
+  apdds:
+    extends: base
+    image: ros2_trajectory:apdds
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: apdds
+      network: host
+      args:
+        ARDUPILOT_REF: Plane-4.6.3
     environment:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - NVIDIA_DRIVER_CAPABILITIES=all
-      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0} # Set ROS domain ID
-      - ROS_IP=${HOST_IP} # Advertise host IP for ROS 2
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - ROS_IP=${HOST_IP}
+      - DDS_AGENT_PORT=${DDS_AGENT_PORT:-2019}
+    command: >
+      bash -lc "ros2 run micro_ros_agent micro_ros_agent udp4 -p ${DDS_AGENT_PORT:-2019} -v4"
+    logging:
+      options:
+        max-size: 50m
+
+  develop:
+    extends: base
+    image: ros2_trajectory:develop
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: develop
+      network: host
+      args:
+        MICRO_ROS_AGENT_REF: humble
+    stdin_open: true
+    tty: true
+    privileged: true
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - ROS_IP=${HOST_IP}
+      - DDS_AGENT_PORT=${DDS_AGENT_PORT:-2019}
     devices:
-      - "/dev/ttyACM0:/dev/ttyACM0" # Port for the Pixhawk
+      - "/dev/ttyACM0:/dev/ttyACM0"
+      - "/dev/ttyACM1:/dev/ttyACM1"
       - "/dev/gpiochip0:/dev/gpiochip0"
-      - "/dev/gpiochip4:/dev/gpiochip4" # Add additional lines as needed
+      - "/dev/gpiochip4:/dev/gpiochip4"
     volumes:
       - ./ros_mpc:/develop_ws/src/ros_mpc:rw
       - ./drone_ros:/develop_ws/src/drone_ros:rw
@@ -68,26 +111,23 @@ services:
       - ./rl_weights:/develop_ws/rl_weights:rw
       - ./waypoint_data:/develop_ws/waypoint_data:rw
       - ./mpc_data:/develop_ws/mpc_data:rw
-      - ./siya_data:/develop_ws/mpc_data:rw
+      - ./siya_data:/develop_ws/siya_data:rw
       - ./waypoint_manager:/develop_ws/src/waypoint_manager:rw
       - ./ros2_sid:/develop_ws/src/ros2_sid:rw
       - ./apmuas_ros:/develop_ws/src/apmuas_ros:rw
       - ./uas_autonomy_stack:/develop_ws/src/uas_autonomy_stack:rw
-      # - ./uas_core:/develop_ws/src/uas_core:rw
-      # - ./uas_pymavlink_command_gateway:/develop_ws/src/uas_pymavlink_command_gateway:rw
-      # - ./uas_safety_supervisor:/develop_ws/src/uas_safety_supervisor:rw
-      # - ./uas_command_arbiter:/develop_ws/src/uas_command_arbiter:rw
-      # - ./uas_bringup:/develop_ws/src/uas_bringup:rw
-      # - ./uas_mavros_state_adaptor:/develop_ws/src/uas_mavros_state_adaptor:rw
-      # - ./uas_mission_packages:/develop_ws/src/uas_mission_packages:rw
-      # - ./uas_planner:/develop_ws/src/uas_planner:rw
-      # - ./uas_guidance:/develop_ws/src/uas_guidance:rw
-      # # 
-      # - ./optimization:/develop_ws/src/optimization:rw
+      - ./live_replay:/develop_ws/src/live_replay:rw
       - ./useful_shell_scripts:/develop_ws/useful_shell_scripts:rw
-      # - ./unity_robotics_demo:/develop_ws/src/unity_robotics_demo:rw
-      # - ./unity_robotics_demo_msgs:/develop_ws/src/unity_robotics_demo_msgs:rw
-    command: sleep infinity
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    command: >
+      bash -lc "
+        source /opt/ros/humble/setup.bash;
+        source /opt/micro_ros_agent_ws/install/setup.bash;
+        source /develop_ws/install/setup.bash;
+        echo 'Starting Micro-ROS Agent on UDP port '${DDS_AGENT_PORT:-2019};
+        ros2 run micro_ros_agent micro_ros_agent udp4 -p ${DDS_AGENT_PORT:-2019} -v 4 &
+        exec sleep infinity
+      "
     logging:
       options:
-        max-size: 50m # maximum size of log file before rotation
+        max-size: 50m

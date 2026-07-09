@@ -35,3 +35,6 @@
 [submodule "Micro-XRCE-DDS-Gen"]
 	path = Micro-XRCE-DDS-Gen
 	url = https://github.com/eProsima/Micro-XRCE-DDS-Gen.git
+[submodule "live_replay"]
+	path = live_replay
+	url = https://github.com/jn89b/live_replay.git

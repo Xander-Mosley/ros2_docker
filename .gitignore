@@ -2,3 +2,5 @@ ardupilot/
 .vscode/
 *.db3
 rosbag*/
+*.csv
+*.BIN
